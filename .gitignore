@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# .gitignore additions
+.env
+.env.*
+!.env.example
+application-secrets.yml
+*.pem
+*.key
