@@ -39,3 +39,5 @@ build/
 application-secrets.yml
 *.pem
 *.key
+logs/
+.DS_Store
