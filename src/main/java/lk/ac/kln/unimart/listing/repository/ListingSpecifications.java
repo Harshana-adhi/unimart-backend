@@ -23,4 +23,8 @@ public final class ListingSpecifications {
     public static Specification<Listing> hasStatus(ListingStatus status) {
         return (root, query, cb) -> cb.equal(root.get("status"), status);
     }
+
+    public static Specification<Listing> hasSeller(Long sellerId) {
+        return (root, query, cb) -> cb.equal(root.get("seller").get("id"), sellerId);
+    }
 }

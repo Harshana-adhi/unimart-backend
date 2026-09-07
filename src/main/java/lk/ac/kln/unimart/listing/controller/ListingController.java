@@ -32,8 +32,9 @@ public class ListingController {
             @RequestParam(required = false) String q,
             @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) ListingStatus status,
+            @RequestParam(required = false) Long sellerId,
             @PageableDefault(size = 20) Pageable pageable) {
-        return service.search(q, categoryId, status, pageable);
+        return service.search(q, categoryId, status, sellerId, pageable);
     }
 
     @GetMapping("/{id}")

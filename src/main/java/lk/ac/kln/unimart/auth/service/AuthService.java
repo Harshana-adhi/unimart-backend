@@ -57,6 +57,7 @@ public class AuthService {
             throw new UnauthorizedException("Invalid email or password");
         }
         String token = jwtService.generateToken(user.getUniversityEmail());
-        return new TokenResponse(token, accessMinutes);
+        return new TokenResponse(token, accessMinutes, user.getId(), user.getUniversityEmail(),
+                user.getFullName(), user.getRole());
     }
 }

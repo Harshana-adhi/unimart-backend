@@ -69,11 +69,19 @@ public class ListingService {
     }
 
     @Transactional(readOnly = true)
-    public Page<ListingResponse> search(String q, Long categoryId, ListingStatus status, Pageable pageable) {
+    public Page<ListingResponse> search(String q, Long categoryId, ListingStatus status, Long sellerId, Pageable pageable) {
         int cappedSize = Math.min(pageable.getPageSize() <= 0 ? 20 : pageable.getPageSize(), MAX_PAGE_SIZE);
         Pageable capped = PageRequest.of(pageable.getPageNumber(), cappedSize, pageable.getSort());
 
-        Specification<Listing> spec = ListingSpecifications.notArchived();
+        // Public browsing hides archived listings. Requesting a specific seller's
+        // own listings (My Listings page) shows everything, archived included.
+        // An explicit always-true lambda is used here instead of
+        // Specification.where(null) — your Spring Data JPA version added a second
+        // where(...) overload (for PredicateSpecification), which makes a bare
+        // null argument ambiguous between the two overloads at compile time.
+        Specification<Listing> spec = sellerId != null
+                ? (root, query, cb) -> cb.conjunction()
+                : ListingSpecifications.notArchived();
         if (q != null && !q.isBlank()) {
             spec = spec.and(ListingSpecifications.titleContains(q));
         }
@@ -82,6 +90,9 @@ public class ListingService {
         }
         if (status != null) {
             spec = spec.and(ListingSpecifications.hasStatus(status));
+        }
+        if (sellerId != null) {
+            spec = spec.and(ListingSpecifications.hasSeller(sellerId));
         }
         return listings.findAll(spec, capped).map(mapper::toResponse);
     }
