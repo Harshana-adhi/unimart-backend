@@ -14,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import java.net.URI;
 
 @RestController
 @RequestMapping("/api/v1/listings")
@@ -53,7 +54,9 @@ public class ListingController {
             @Valid @RequestBody ListingRequest request,
             Authentication authentication) {
         ListingResponse created = service.create(request, authentication.getName());
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .location(URI.create("/api/v1/listings/" + created.id()))
+                .body(created);
     }
 
     @PutMapping("/{id}")

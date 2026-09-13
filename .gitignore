@@ -33,7 +33,7 @@ build/
 .vscode/
 
 # .gitignore additions
-.env
+.env.local
 .env.*
 !.env.example
 application-secrets.yml
